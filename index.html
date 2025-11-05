@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Focus - Money Needle Mover</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Marketing Focus App</h1>
+            <p class="tagline">Focus only on what moves the money needle</p>
+        </header>
+
+        <div class="focus-reminder" id="focusReminder">
+            <div class="reminder-content">
+                <h2>⚡ Time Check!</h2>
+                <p>Are you working on a MONEY MAKER right now?</p>
+                <button onclick="dismissReminder()" class="btn-primary">Yes, I'm Focused!</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="moneyMakers">0</div>
+                <div class="stat-label">Money Makers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="completed">0</div>
+                <div class="stat-label">Completed Today</div>
+            </div>
+        </div>
+
+        <section class="add-task-section">
+            <h2>Add New Marketing Task</h2>
+            <div class="task-form">
+                <input type="text" id="taskInput" placeholder="What marketing task needs to be done?" />
+                <div class="priority-selector">
+                    <label class="priority-option money-maker-option">
+                        <input type="radio" name="priority" value="money-maker" checked />
+                        <span class="priority-label">💰 Money Maker (moves the needle)</span>
+                    </label>
+                    <label class="priority-option">
+                        <input type="radio" name="priority" value="regular" />
+                        <span class="priority-label">📋 Regular (can wait)</span>
+                    </label>
+                </div>
+                <button onclick="addTask()" class="btn-primary">Add Task</button>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterTasks('all')">All Tasks</button>
+                <button class="filter-tab" onclick="filterTasks('money-maker')">💰 Money Makers Only</button>
+                <button class="filter-tab" onclick="filterTasks('regular')">📋 Regular Tasks</button>
+            </div>
+
+            <div id="moneyMakerTasks" class="task-list">
+                <h3>💰 Money Makers - Do These FIRST!</h3>
+                <div id="moneyMakerTasksList"></div>
+            </div>
+
+            <div id="regularTasks" class="task-list">
+                <h3>📋 Regular Tasks - Do After Money Makers</h3>
+                <div id="regularTasksList"></div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h3>⏰ Focus Reminder Settings</h3>
+            <div class="reminder-settings">
+                <label>
+                    Remind me every:
+                    <select id="reminderInterval" onchange="updateReminderInterval()">
+                        <option value="15">15 minutes</option>
+                        <option value="30" selected>30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="120">2 hours</option>
+                    </select>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="reminderEnabled" checked onchange="toggleReminder()" />
+                    Enable Focus Reminders
+                </label>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
